@@ -1,0 +1,159 @@
+============================================================
+SAMPLE DATA FOR TESTING THE DEEPFAKE DETECTION APPLICATION
+============================================================
+
+You can copy and paste these samples into the text input field
+to test the text detection feature.
+
+============================================================
+AUTHENTIC TEXT SAMPLES (Should score as REAL)
+============================================================
+
+SAMPLE 1 - News Article Style:
+---
+The stock market experienced a significant decline today as investors reassessed 
+economic forecasts. The Federal Reserve's latest interest rate decision has prompted 
+widespread concern about future monetary policy. Analysts predict a period of 
+consolidation in the coming weeks.
+---
+
+SAMPLE 2 - Casual Conversation:
+---
+Hi there! How are you doing today? I've been working on some interesting projects 
+lately and wanted to get your opinion on them. Do you have some time to chat soon? 
+Let me know what works best for your schedule.
+---
+
+SAMPLE 3 - Technical Documentation:
+---
+The system architecture consists of multiple microservices that communicate through 
+a message broker. Each service handles a specific domain and exposes a REST API for 
+integration. Database replication ensures high availability across multiple zones.
+---
+
+SAMPLE 4 - Academic Writing:
+---
+The relationship between climate change and biodiversity loss has been extensively 
+documented in recent literature. Multiple studies demonstrate that rising global 
+temperatures contribute significantly to species extinction rates in vulnerable ecosystems.
+---
+
+SAMPLE 5 - Everyday Conversation:
+---
+I went to the grocery store yesterday and bought some fresh vegetables for dinner. 
+The selection was much better than last week. I also picked up some milk and bread 
+while I was there.
+---
+
+SAMPLE 6 - Professional Email:
+---
+Thank you for your email regarding the project timeline. I have reviewed the 
+requirements and believe we can meet the deadline with the current team size. 
+I will send you a detailed plan by end of week.
+---
+
+SAMPLE 7 - Review Style:
+---
+This restaurant exceeded my expectations. The service was prompt and attentive, 
+the ambiance was pleasant, and most importantly, the food was delicious. I especially 
+enjoyed the grilled salmon with seasonal vegetables. Highly recommended.
+---
+
+SAMPLE 8 - Product Description:
+---
+This laptop features a 15-inch display with Full HD resolution, a powerful processor, 
+16GB of RAM, and a 512GB SSD. It weighs only 4.5 pounds and has a battery life of up 
+to 10 hours. Perfect for professionals and students alike.
+---
+
+============================================================
+HOW TO USE THESE SAMPLES
+============================================================
+
+1. Open http://localhost:3000 in your web browser
+
+2. Navigate to the "Text Detection" section
+
+3. Copy one of the sample texts above
+
+4. Paste it into the text input field
+
+5. Click "Analyze Text" button
+
+6. View the results:
+   - Result (Authentic/Synthetic)
+   - Deepfake Score (0-1 scale)
+   - Confidence Level (%)
+   - Word Count
+   - Uniqueness Ratio
+
+============================================================
+EXPECTED RESULTS
+============================================================
+
+For the samples above:
+- Most samples should score as AUTHENTIC (Result: "Authentic/Real")
+- Deepfake scores typically between 0.35-0.45 for human-written text
+- Confidence levels usually 20-30%
+- Actual values may vary slightly due to text analysis variance
+
+============================================================
+WHAT THE SCORES MEAN
+============================================================
+
+Deepfake Score (0.0 - 1.0):
+  - 0.0 = Definitely REAL/AUTHENTIC
+  - 0.5 = Uncertain
+  - 1.0 = Definitely SYNTHETIC/DEEPFAKE
+
+Confidence Level:
+  - How certain the detector is about its assessment
+  - Higher = more confident in the result
+
+Result Label:
+  - "Authentic" = Text appears to be human-written
+  - "Synthetic/Deepfake" = Text appears AI-generated
+
+============================================================
+ADDITIONAL FEATURES TO TEST
+============================================================
+
+Once text detection is working:
+
+1. Upload an IMAGE:
+   - Click image upload area
+   - Supports JPG, PNG, BMP
+   - Max 50MB
+
+2. Upload a VIDEO:
+   - Click video upload area
+   - Supports MP4, AVI, MOV, MKV
+   - Max 100MB
+   - Note: May take 2-5 seconds to process
+
+3. Upload AUDIO:
+   - Click audio upload area
+   - Supports MP3, WAV, FLAC, OGG
+   - Max 50MB
+
+4. View ACCURACY METRICS:
+   - Check the "Accuracy Metrics" section
+   - Shows overall model performance
+   - Updates after each analysis
+
+============================================================
+TROUBLESHOOTING
+============================================================
+
+If text detection shows "failed to fetch":
+- Verify http://localhost:8000 is accessible
+- Check browser console (F12) for error messages
+- Ensure backend API is running
+- Try refreshing the page (Ctrl+R)
+
+If no results appear:
+- Wait a moment - analysis is processing
+- Check the loading spinner
+- Try a shorter text sample first
+
+============================================================
